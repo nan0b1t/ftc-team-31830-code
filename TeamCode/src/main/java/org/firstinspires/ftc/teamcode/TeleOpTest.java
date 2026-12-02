@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.ExampleSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaunchSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerIntake;
 
 @TeleOp(name = "TeleOp", group = "Linear OpMode")
 public class TeleOpTest extends LinearOpMode {
@@ -35,6 +36,7 @@ public class TeleOpTest extends LinearOpMode {
         subs.add(new ExampleSubsystem());
         subs.add(new IntakeSubsystem());
         subs.add(new LaunchSubsystem());
+        subs.add(new FlowerIntake());
         subsystemManager = new SubsystemManager(subs, telemetry, inputHandler, robot);
         subsystemManager.initSubsystems();
 

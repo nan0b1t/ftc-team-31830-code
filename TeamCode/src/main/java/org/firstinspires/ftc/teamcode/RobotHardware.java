@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -22,6 +23,13 @@ public class RobotHardware {
     public CRServo rightIntakeServo = null;
     public CRServo windmillServo = null;
     public IMU imu = null;
+    public Servo flowerIntake = null;
+
+    public static final double TICKS_PER_MOTOR_REV = 537.7; // e.g., GoBilda 5203 312 RPM
+    public static final double DRIVE_GEAR_REDUCTION = 1.0;  // 1:1 if direct driven
+    public static final double WHEEL_DIAMETER_INCHES = 3.77953; // 96mm Mecanum wheels
+    public static final double COUNTS_PER_INCH = (TICKS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) / 
+                                           (WHEEL_DIAMETER_INCHES * Math.PI);
 
     public RobotHardware(HardwareMap hardwareMap) {
         leftDriveFront = hardwareMap.get(DcMotor.class, "left_drive_front");
@@ -33,6 +41,7 @@ public class RobotHardware {
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+        flowerIntake = hardwareMap.get(Servo.class, "flower_intake");
 
         imu = hardwareMap.get(IMU.class, "imu");
 
@@ -62,6 +71,8 @@ public class RobotHardware {
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
         windmillServo.setPower(0);
+
+        flowerIntake.setPosition(0);
 
         rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
         windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
